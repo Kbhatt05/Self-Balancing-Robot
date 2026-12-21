@@ -16,3 +16,14 @@ void mpu_write_register(uint8_t reg, uint8_t value){
     Wire.write(value); //give value 
     Wire.endTransmission();
 }
+
+void mpu_read_burst(uint8_t reg, uint8_t buffer[], uint8_t count){
+    Wire.beginTransmission(MPU_ADDR);
+    Wire.write(reg);
+    Wire.endTransmission(false);
+    Wire.requestFrom(MPU_ADDR, count);
+
+    for (uint8_t i = 0; i<count; i++){
+        buffer[i] = Wire.read();
+    }
+}
