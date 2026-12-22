@@ -6,12 +6,11 @@ void setup() {
   Serial.begin(115200);
   Wire.begin(14, 15);
 
-  uint8_t id= mpu_read_register(REG_WHO_AM_I);
-  Serial.print("WHO_AM_I = 0x");
-  Serial.println(id, HEX);
-  mpu_write_register(REG_PWR_MGMT, 0x00);
-
-  delay(100);
+  if (mpu_init()) {
+    Serial.println("MPU6050 found");
+  } else {
+    Serial.println("MPU6050 NOT found - check wiring");
+  }
 
 }
 

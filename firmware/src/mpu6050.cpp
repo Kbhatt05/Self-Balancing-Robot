@@ -44,3 +44,18 @@ MpuData mpu_read_all() {
 
     return d;
 }
+
+bool mpu_init() {
+    uint8_t id = mpu_read_register(REG_WHO_AM_I);
+    if (id != 0x68) {
+        return false;   // sensor not found, stop here
+    }
+    mpu_write_register(REG_PWR_MGMT, 0x00); //wake up 
+    delay(100); // give it some itme to wake 
+
+    mpu_write_register(REG_ACCEL_CONFIG, 0x00); //accel +/-2g
+    mpu_write_register(REG_GYRO_CONFIG, 0x00); //gryo +/-250s
+    mpu_write_register(REG_CONFIG, 0x03); //filter to get rid out jitters from motors 
+
+    return true;
+}
