@@ -6,8 +6,13 @@
 #define REG_PWR_MGMT  0x6B    // locker on off 
 #define REG_ACCEL_XOUT_H 0x3B //.friust motion data locker 
 
-uint8_t mpu_read_register(uint8_t reg);
+struct MpuData {
+    int16_t ax, ay, az;
+    int16_t temp;
+    int16_t gx, gy, gz;
+};
 
+uint8_t mpu_read_register(uint8_t reg);
 void mpu_write_register(uint8_t reg, uint8_t value);
 void mpu_read_burst(uint8_t reg, uint8_t buffer[], uint8_t count);
-
+MpuData mpu_read_all();

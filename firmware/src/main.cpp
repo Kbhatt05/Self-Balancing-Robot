@@ -11,7 +11,10 @@ void setup() {
   Serial.println(id, HEX);
   mpu_write_register(REG_PWR_MGMT, 0x00);
 
+  delay(100);
+
 }
 
 void loop() {
+
 }
