@@ -15,5 +15,12 @@ void setup() {
 }
 
 void loop() {
+  MpuReading r = mpu_read_scaled();
+
+  Serial.print("ax="); Serial.print(r.ax);
+  Serial.print("  ay="); Serial.print(r.ay);
+  Serial.print("  az="); Serial.println(r.az);
+
+  delay(200);
 
 }
